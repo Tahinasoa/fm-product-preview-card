@@ -10,6 +10,8 @@
     --grey: hsl(228, 12%, 48%);
     --cream: hsl(30, 38%, 92%);
     --white: hsl(0, 0%, 100%);
+
+    --default-font-size: 0.875rem;
 }
 
 body {
@@ -18,18 +20,20 @@ body {
     flex-direction: column;
     min-height: 100dvh;
     background-color: var(--cream);
-    color : var(--green-500) ;
-    font-size: 0.875rem;
+    color: var(--green-500);
+    font-size: var(--default-font-size);
 }
+
 .fraunces {
-  font-family: "Fraunces", serif;
-  font-optical-sizing: auto;
-  font-style: normal;
+    font-family: "Fraunces", serif;
+    font-optical-sizing: auto;
+    font-style: normal;
 }
+
 .montserrat {
-  font-family: "Montserrat", sans-serif;
-  font-optical-sizing: auto;
-  font-style: normal;
+    font-family: "Montserrat", sans-serif;
+    font-optical-sizing: auto;
+    font-style: normal;
 }
 
 
@@ -50,6 +54,7 @@ article {
 
 
 picture {
+
     display: block;
 }
 
@@ -61,50 +66,66 @@ picture {
 
 
 .product-info {
+    
     display: flex;
     flex-direction: column;
-    justify-content : space-between;
+    justify-content: space-between;
     padding: 1rem;
 }
-.product-category{
+
+.product-category {
     letter-spacing: 0.125rem;
     font-size: 0.75rem;
 }
-h1{
-    font-size: 1.625rem;
-    line-height: 1.5rem;
-    color : var(--black)
+
+h1 {
+    font-size: clamp(1.625rem, 1.625rem + 1rem , 2.5rem);
+    line-height: clamp(1.625rem, 1.625rem + 1rem , 2.5rem);
+    color: var(--black)
 }
-.product-description{
-    font-size: 0.75rem;
+
+.product-description {
     line-height: 1.25rem;
 }
-.current-price{
-    font-size: 1.5rem;
+
+.current-price {
+    font-size: 2rem;
     font-weight: 700;
-    color : var(--green-500)
+    color: var(--green-500)
 }
-.original-price{
-    font-size: 0.825rem;
+
+.original-price {
     margin-left: 0.5rem;
     vertical-align: super;
 }
 
-button::before{
-    content : "🛒" ;
-    display: inline-block ;
-    transform: scaleX(-1) ;
+button::before {
+    content: "🛒";
+    display: inline-block;
+    transform: scaleX(-1);
     margin-right: 0.2rem;
 }
-button{
+
+button {
     width: 100%;
-    padding : 0.625rem ;
-    color : white ;
-    font-size: 0.825rem;
+    padding: 0.625rem;
+    color: white;
     font-weight: 700;
     background-color: var(--green-500);
-    border : none ;
+    border: none;
     border-radius: 0.5rem;
+
+}
+button:active {
+    background-color: var(--green-700);
+    transform: translate(-1px, -1px);
+}
+button:hover{
+    background-color: var(--green-700);
+}
+button:focus-visible{
+    outline: solid 2px var(--green-700);
+    outline-offset: 2px;
 }
 
 
@@ -115,6 +136,7 @@ button{
 
     picture {
         flex: 1;
+        min-width: 0;
     }
 
     .product-photo {
@@ -122,17 +144,20 @@ button{
         height: 100%;
         object-fit: cover;
     }
+
     .product-info {
-        flex: 1;           
+        padding: 2rem;
+        flex: 1;
+        min-width: 0;
     }
 }
 
-    .attribution {
+.attribution {
     padding: 1rem;
-      font-size: 0.6875rem;
-      text-align: center;
-    }
+    font-size: 0.6875rem;
+    text-align: center;
+}
 
-    .attribution a {
-      color: hsl(228, 45%, 44%);
-    }
+.attribution a {
+    color: hsl(228, 45%, 44%);
+}
